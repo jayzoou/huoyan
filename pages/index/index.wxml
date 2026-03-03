@@ -1,0 +1,32 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <block wx:if="{{!photo}}">
+      <view class="logo-area">
+          <view class="logo-wrap">
+            <image class="logo" src="/assets/svg/logo.svg" mode="widthFix"></image>
+            <text class="logo-hint">拍一拍，了解世界~</text>
+          </view>
+      </view>
+    </block>
+    <view class="photo-area">
+      <block wx:if="{{photo}}">
+        <image class="photo-preview" src="{{photo}}" mode="aspectFit"></image>
+      </block>
+    </view>
+
+    <block wx:if="{{resultFull}}">
+      <view class="result-area">
+        <scroll-view scroll-y class="result-scroll" enable-flex scroll-top="{{scrollTop}}">
+          <text class="result-text">{{resultDisplay}}</text>
+        </scroll-view>
+      </view>
+    </block>
+
+    <view class="bottom-button-wrapper">
+      <view class="bottom-buttons">
+        <button class="{{btnPressed ? 'take-btn pressed' : 'take-btn'}}" bindtap="onTakePhoto" bindtouchstart="onBtnPress" bindtouchend="onBtnRelease" bindtouchcancel="onBtnRelease">拍照</button>
+      </view>
+    </view>
+  </view>
+</scroll-view>
