@@ -15,6 +15,19 @@
       </block>
     </view>
 
+    <block wx:if="{{isLoading}}">
+      <view class="result-area loading-area">
+        <view class="loading-row">
+          <text class="loading-text">努力识别中</text>
+          <view class="loading-dots">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+
     <block wx:if="{{resultFull}}">
       <view class="result-area">
         <scroll-view scroll-y class="result-scroll" enable-flex scroll-top="{{scrollTop}}">

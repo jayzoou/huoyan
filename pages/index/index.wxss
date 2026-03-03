@@ -87,6 +87,53 @@ page {
   white-space: pre-wrap;
 }
 
+.loading-area {
+  width: 90%;
+  margin: 18rpx auto 6rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 8rpx;
+  background: #fff;
+  box-sizing: border-box;
+  border: none;
+  box-shadow: none;
+}
+
+.loading-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.loading-text {
+  color: #666;
+  font-size: 28rpx;
+}
+
+.loading-dots {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  background: #888;
+  border-radius: 50%;
+  opacity: 0.25;
+  transform: translateY(0);
+  animation: dotPulse 900ms infinite ease-in-out;
+}
+.dot:nth-child(1) { animation-delay: 0ms; }
+.dot:nth-child(2) { animation-delay: 120ms; }
+.dot:nth-child(3) { animation-delay: 240ms; }
+
+@keyframes dotPulse {
+  0% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-6rpx); }
+  100% { opacity: 0.25; transform: translateY(0); }
+}
+
 .bottom-button-wrapper {
   position: fixed;
   left: 0;

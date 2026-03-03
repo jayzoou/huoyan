@@ -13,6 +13,7 @@ Page({
     canIUseNicknameComp: wx.canIUse('input.type.nickname'),
     photo: '',
     btnPressed: false,
+    isLoading: false,
     resultFull: '',
     resultDisplay: '',
     scrollTop: 0,
@@ -31,6 +32,7 @@ Page({
         const tempFilePath = res.tempFilePaths[0]
         console.log('Photo taken:', res)
         this.setData({ photo: tempFilePath })
+        this.setData({ isLoading: true })
         wx.uploadFile({
           url: 'http://localhost:3000/discern',
           // url: 'https://api.jayzou.me/discern',
@@ -74,11 +76,16 @@ Page({
               wx.showToast({ title: '返回数据解析失败', icon: 'none' })
               return
             }
+            // stop loading once upload result processed
+            this.setData({ isLoading: false })
           },
           fail: (err) => {
             console.error(err)
             wx.showToast({ title: '上传失败', icon: 'none' })
+            this.setData({ isLoading: false })
           }
+          ,
+          complete: () => { this.setData({ isLoading: false }) }
         })
       },
       fail: (err) => {
