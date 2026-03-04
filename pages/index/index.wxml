@@ -28,7 +28,7 @@
       </view>
     </block>
 
-    <block wx:if="{{resultFull}}">
+    <block wx:if="{{resultFull && !isLoading}}">
       <view class="result-area">
         <scroll-view scroll-y class="result-scroll" enable-flex scroll-top="{{scrollTop}}">
           <text class="result-text">{{resultDisplay}}</text>

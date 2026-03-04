@@ -113,6 +113,7 @@ page {
   display: flex;
   align-items: center;
   gap: 8rpx;
+  padding-top: 3px
 }
 
 .dot {
